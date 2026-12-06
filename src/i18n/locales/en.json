@@ -1,0 +1,196 @@
+{
+  "header": {
+    "nav": {
+      "home": "HOME",
+      "about": "ABOUT",
+      "shop": "SHOP",
+      "contact": "CONTACT"
+    },
+    "goHome": "Go to home page",
+    "goFavorite": "Go to favorite page",
+    "goCart": "Go to cart page",
+    "favorite": "Favorite",
+    "cart": "Cart",
+    "openMenu": "Open menu",
+    "switchLanguage": "التبديل إلى العربية",
+    "languageButton": "عربي"
+  },
+  "common": {
+    "home": "HOME",
+    "breadcrumb": "Breadcrumb",
+    "loading": "Loading",
+    "returnToShop": "RETURN TO SHOP",
+    "addToCart": "Add To Cart",
+    "added": "Added",
+    "seeMore": "See More",
+    "view": "View {{title}}",
+    "cuisine": "{{place}} cuisine",
+    "from": "From",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "undo": "Undo",
+    "clearAll": "Clear all",
+    "sure": "Sure?",
+    "yesClear": "Yes, clear",
+    "cancel": "Cancel",
+    "continueShopping": "Continue shopping"
+  },
+  "footer": {
+    "madeBy": "Made By",
+    "rights": "All rights reserved"
+  },
+  "landing": {
+    "title": "Crafting your Exceptional Dining Reservations",
+    "text": "Reservation is a step into a world of gastronomic wonder. Reserve your table today and let us paint your culinary dreams into reality.",
+    "cta": "Explore Products"
+  },
+  "home": {
+    "features": {
+      "fresh": { "title": "Fresh Ingredients", "text": "Picked daily from trusted farms" },
+      "delivery": { "title": "Fast Delivery", "text": "Hot meals at your door in minutes" },
+      "chefs": { "title": "Expert Chefs", "text": "Recipes crafted by real pros" },
+      "easy": { "title": "Easy Ordering", "text": "A few taps and you're done" }
+    },
+    "categories": {
+      "subtitle": "What are you craving?",
+      "title": "EXPLORE CATEGORIES",
+      "viewAll": "View all categories"
+    },
+    "mostSelling": "MOST SELLING",
+    "featured": {
+      "chicken": "Chicken",
+      "cake": "Cake"
+    },
+    "steps": {
+      "subtitle": "Simple as 1, 2, 3",
+      "title": "HOW IT WORKS",
+      "choose": { "title": "Choose Your Meal", "text": "Browse hundreds of dishes from more than twenty-five cuisines." },
+      "order": { "title": "Place Your Order", "text": "Add your favorites to the cart and check out in seconds." },
+      "enjoy": { "title": "Enjoy Your Food", "text": "We deliver it hot and fresh, right to your table." }
+    },
+    "chefPick": {
+      "badge": "Chef's Pick",
+      "title": "Today's Special",
+      "viewRecipe": "View Recipe",
+      "another": "Surprise me again"
+    },
+    "testimonials": {
+      "subtitle": "What our customers say",
+      "title": "HAPPY CUSTOMERS",
+      "items": [
+        { "name": "Sarah M.", "role": "Food blogger", "text": "Every dish I've ordered has been amazing. The recipes are authentic and the delivery is always on time." },
+        { "name": "Omar K.", "role": "Regular customer", "text": "My go-to place for weekend dinners. I love discovering new cuisines from around the world." },
+        { "name": "Lina A.", "role": "Home cook", "text": "The detailed ingredients and instructions helped me recreate my favorite meals at home." }
+      ]
+    }
+  },
+  "shop": {
+    "crumb": "SHOP",
+    "byCategory": "SHOP BY CATEGORY"
+  },
+  "favorite": {
+    "crumb": "FAVORITE",
+    "empty": "Your wishlist is currently empty.",
+    "title": "YOUR FAVORITES",
+    "subtitle": "Meals you love",
+    "saved_one": "saved meal",
+    "saved_other": "saved meals",
+    "categories_one": "{{count}} category",
+    "categories_other": "{{count}} categories",
+    "search": "Search your favorites...",
+    "clearSearch": "Clear search",
+    "addAll": "Add all to cart",
+    "allAdded": "Added!",
+    "all": "All",
+    "noMatch": "No favorites match your search.",
+    "removed": "removed from favorites"
+  },
+  "cart": {
+    "crumb": "CART",
+    "empty": "Your cart is currently empty.",
+    "title": "YOUR CART",
+    "subtitle": "Ready when you are",
+    "inCart_one": "meal in your cart",
+    "inCart_other": "meals in your cart",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove",
+    "removed": "removed from cart",
+    "summary": "Order Summary",
+    "meals": "Meals",
+    "totalItems": "Total items",
+    "checkout": "Checkout"
+  },
+  "meal": {
+    "notFoundCrumb": "NOT FOUND",
+    "notFound": "We couldn't find this meal.",
+    "ingredients": "Ingredients",
+    "instructions": "Instructions",
+    "watchVideo": "Watch Video",
+    "source": "Go To The Source"
+  },
+  "about": {
+    "crumb": "ABOUT",
+    "years": "Years of flavor",
+    "storyLabel": "OUR STORY",
+    "storyTitle": "Where Every Plate Tells A Story",
+    "story1": "We started with a simple idea: great food brings people together. What began as a small kitchen experimenting with flavors from around the world has grown into a place where food lovers discover new dishes every day.",
+    "story2": "From classic comfort meals to bold international recipes, we bring you hundreds of dishes from more than twenty-five cuisines — each one chosen to make your table a little more exciting.",
+    "exploreMenu": "Explore The Menu",
+    "imageAlt": "A beautifully plated dish",
+    "stats": {
+      "recipes": "Recipes",
+      "cuisines": "Cuisines",
+      "customers": "Happy Customers",
+      "years": "Years Of Passion"
+    },
+    "whyTitle": "WHY CHOOSE US",
+    "whySubtitle": "What makes us different",
+    "values": {
+      "chefs": { "title": "Expert Chefs", "text": "Every recipe is crafted and tested by chefs who live and breathe great food." },
+      "love": { "title": "Made With Love", "text": "Fresh, honest ingredients and a lot of care go into every single plate." },
+      "delivery": { "title": "Fast Delivery", "text": "Your favorite meals arrive hot and on time, right to your doorstep." },
+      "quality": { "title": "Top Quality", "text": "We only work with trusted suppliers to keep quality consistently high." }
+    },
+    "ctaTitle": "Hungry? Your next favorite meal is waiting.",
+    "orderNow": "Order Now",
+    "contactUs": "Contact Us"
+  },
+  "contact": {
+    "crumb": "CONTACT",
+    "title": "GET IN TOUCH",
+    "subtitle": "We'd love to hear from you",
+    "info": {
+      "visit": "Visit Us",
+      "call": "Call Us",
+      "email": "Email Us",
+      "street": "123 Food Street",
+      "city": "Gaza, Palestine"
+    },
+    "formTitle": "Send A Message",
+    "formText": "Questions, feedback or a special order? Drop us a line.",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "subject": "Subject",
+    "subjectPlaceholder": "What is it about?",
+    "message": "Message",
+    "messagePlaceholder": "Write your message...",
+    "send": "Send Message",
+    "errors": {
+      "name": "Please enter your name",
+      "email": "Please enter a valid email",
+      "message": "Message should be at least 10 characters"
+    },
+    "thanks": "Thank you!",
+    "thanksText": "We'll get back to you as soon as possible.",
+    "another": "Send another message",
+    "hoursTitle": "Opening Hours",
+    "hours": {
+      "weekdays": "Monday – Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "hoursNote": "Reservations are recommended on weekends. Call us to book your table."
+  }
+}

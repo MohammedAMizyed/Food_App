@@ -133,3 +133,44 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes zoom-out {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes shrink-x {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Arabic: Permanent Marker has no Arabic glyphs, so use a bold Arabic display font. */
+:lang(ar) .secondaryFont {
+  font-family: "Lalezar", "Cairo", sans-serif;
+  font-weight: 400;
+  line-height: 1.4;
+}

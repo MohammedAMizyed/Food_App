@@ -1,39 +1,45 @@
 import { Carousel, CarouselContent, CarouselItem } from "./ui/carousel"
 import Card from "./Card"
+import Loader from "./Loader"
 import { useFood } from "@/hooks/useFood"
-import { Loader2 } from "lucide-react"
+import { useDirection } from "@/hooks/useDirection"
 
-export default function CarouselFood({ search }: { search: string }) {
-  const { data, status } = useFood(search)
+type Props = {
+  search: string
+  /** Heading shown above the carousel (defaults to the search term). */
+  title?: string
+}
+
+export default function CarouselFood({ search, title = search }: Props) {
+  const { data: meals, isPending } = useFood(search)
+  const direction = useDirection()
+
   return (
-    <div className=" cursor-pointer container">
-      <h1 className="text-white font-semibold text-4xl mb-5">{search}:</h1>
+    <section className="container mb-10">
+      <h2 className="mb-5 text-4xl font-semibold capitalize text-white">{title}</h2>
 
-      <Carousel>
-        <CarouselContent>
-          {data?.meals?.map((item, index: number) => {
-            return (
+      {isPending ? (
+        <Loader />
+      ) : (
+        <Carousel key={direction} opts={{ direction }}>
+          <CarouselContent>
+            {meals?.map((meal) => (
               <CarouselItem
-                key={index}
-                className="basis-full sm:basis-[33%] lg:basis-[25%]"
+                key={meal.idMeal}
+                className="basis-full sm:basis-1/3 lg:basis-1/4"
               >
                 <Card
-                  id={item.idMeal}
-                  img={item.strMealThumb}
-                  title={item.strMeal}
-                  category={item.strCategory}
-                  from={item.strArea}
+                  id={meal.idMeal}
+                  img={meal.strMealThumb}
+                  title={meal.strMeal}
+                  category={meal.strCategory}
+                  from={meal.strArea}
                 />
               </CarouselItem>
-            )
-          })}
-          {status === "pending" && (
-            <div className=" animate-spin text-white text-6xl">
-              <Loader2 />
-            </div>
-          )}
-        </CarouselContent>
-      </Carousel>
-    </div>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      )}
+    </section>
   )
 }

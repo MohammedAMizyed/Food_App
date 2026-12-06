@@ -1,90 +1,95 @@
-import { CiCircleCheck } from "react-icons/ci"
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
 import { Link } from "react-router-dom"
-import { FaHeart } from "react-icons/fa6"
+import { useTranslation } from "react-i18next"
+import { IoCartOutline, IoCheckmark } from "react-icons/io5"
+import { FiArrowUpRight, FiMapPin } from "react-icons/fi"
+import FavoriteButton from "./FavoriteButton"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/store/useCart"
-import { useFavorite } from "@/store/useFavorite"
-type Props = {
-  title: string
-  img?: string
-  category?: string
-  from?: string
-  id?: string
+import type { SavedMeal } from "@/types/meal"
+
+type Props = SavedMeal & {
+  /** Called instead of the default favorite toggle when provided. */
+  onFavoriteToggle?: () => void
 }
-export default function Card({ category, id, title, img, from }: Props) {
-  const { addToCart } = useCart()
-  const { addToFavorite, favoriteList } = useFavorite()
+
+export default function Card({ onFavoriteToggle, ...meal }: Props) {
+  const { id, title, img, category, from } = meal
+  const { t } = useTranslation()
+  const addToCart = useCart((state) => state.addToCart)
+  const [added, setAdded] = useState(false)
+
+  const handleAdd = () => {
+    addToCart(meal)
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1200)
+  }
+
   return (
-    <div className=" bg-[#1D1D1D] p-2 select-none rounded-[16px]">
-      <div className="relative">
+    <article className="group relative flex h-full select-none flex-col overflow-hidden rounded-2xl border border-white/5 bg-[#1D1D1D] shadow-lg shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:border-red-500/40 hover:shadow-red-900/30">
+      {/* Image */}
+      <div className="relative h-[240px] overflow-hidden">
         <img
-          className="rounded-[16px] h-[255px] w-full max-w-[351px] object-cover"
+          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
           src={img}
-          alt="foodImg"
+          alt={title}
+          loading="lazy"
         />
-        <div
-          onClick={() => {
-            addToFavorite({
-              img,
-              id: id!,
-              title,
-              category,
-              from,
-            })
-          }}
-          className={cn(
-            "cursor-pointer absolute top-4 left-4 flex justify-center items-center text-[20px] w-[50px] h-[50px]  rounded-[50%] border-[3px] ",
-            favoriteList.find((meal) => meal.id === id)
-              ? "bg-red-500 text-white border-red-500"
-              : "bg-white border-[#D6282880]  text-red-500",
-          )}
+        <div className="absolute inset-0 bg-linear-to-t from-[#1D1D1D] via-black/10 to-transparent" />
+
+        <FavoriteButton meal={meal} onToggle={onFavoriteToggle} />
+
+        {category && (
+          <span className="absolute end-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur-sm">
+            {category}
+          </span>
+        )}
+
+        <Link
+          to={`/meal/${id}`}
+          aria-label={t("common.view", { title })}
+          className="absolute end-4 bottom-4 flex size-10 translate-y-3 items-center justify-center rounded-full bg-white text-black opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-red-500 hover:text-white"
         >
-          <FaHeart />
-        </div>
+          <FiArrowUpRight className="text-xl rtl:-scale-x-100" />
+        </Link>
       </div>
-      <div>
-        <div className=" flex py-2 justify-between items-center">
-          <h3 className="text-white text-[24px] font-semibold max-w-[350px] flex-wrap">
+
+      {/* Body */}
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <Link to={`/meal/${id}`}>
+          <h3 className="line-clamp-2 text-[20px] leading-tight font-semibold text-white transition-colors duration-200 group-hover:text-red-400">
             {title}
           </h3>
-          <Link to={`/meal/${id}`}>
-            <span className="hover:text-red-400 duration-200 text-white underline cursor-pointer mr-2">
-              See More
-            </span>
-          </Link>
-        </div>
-        <hr className=" text-[#343434]" />
-        {category && (
-          <div className="flex justify-between my-2 items-center">
-            <h3 className="text-[#D62828] text-[17px] font-semibold">
-              <span className="text-white">Category: </span>
-              {category}
-            </h3>
-          </div>
+        </Link>
+
+        {from && (
+          <p className="flex items-center gap-2 text-sm text-white/60">
+            <FiMapPin className="text-red-500" />
+            {t("common.cuisine", { place: from })}
+          </p>
         )}
-        <div className="text-white flex items-center gap-4">
-          <CiCircleCheck className="text-xl text-red-500" />
-          From {from}
-        </div>
-        <div className="text-white flex  items-center gap-4">
-          <CiCircleCheck className="text-xl text-red-500" />4 Pieces
-        </div>
+
+        <button
+          type="button"
+          onClick={handleAdd}
+          className={cn(
+            "mt-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 py-2.5 font-semibold transition-all duration-300 active:scale-95",
+            added
+              ? "border-green-500 bg-green-500 text-white"
+              : "border-white/80 text-white hover:border-red-500 hover:bg-red-500",
+          )}
+        >
+          {added ? (
+            <>
+              <IoCheckmark className="text-xl" /> {t("common.added")}
+            </>
+          ) : (
+            <>
+              <IoCartOutline className="text-xl" /> {t("common.addToCart")}
+            </>
+          )}
+        </button>
       </div>
-      <Button
-        onClick={() => {
-          addToCart({
-            title,
-            category,
-            from,
-            img,
-            id: id!,
-          })
-        }}
-        className="w-full my-5 hover:bg-black cursor-pointer bg-none rounded-[14px] text-white border-2 border-white"
-      >
-        Add To Cart
-      </Button>
-    </div>
+    </article>
   )
 }

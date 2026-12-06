@@ -1,49 +1,36 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
+import type { SavedMeal } from "@/types/meal"
 
-type Meal = {
-  id: string
-  title: string
-  img?: string
-  category?: string
-  from?: string
-}
-
-type CounterStore = {
-  favoriteList: Meal[]
+type FavoriteStore = {
+  favoriteList: SavedMeal[]
+  isFavorite: (id: string) => boolean
+  toggleFavorite: (meal: SavedMeal) => void
   removeFromFavorite: (id: string) => void
-  addToFavorite: (meal: Meal) => void
+  clearFavorites: () => void
 }
 
-export const useFavorite = create<CounterStore>()(
+export const useFavorite = create<FavoriteStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       favoriteList: [],
+
+      isFavorite: (id) => get().favoriteList.some((meal) => meal.id === id),
+
+      toggleFavorite: (meal) =>
+        set((state) => ({
+          favoriteList: state.favoriteList.some((item) => item.id === meal.id)
+            ? state.favoriteList.filter((item) => item.id !== meal.id)
+            : [...state.favoriteList, meal],
+        })),
 
       removeFromFavorite: (id) =>
         set((state) => ({
           favoriteList: state.favoriteList.filter((meal) => meal.id !== id),
         })),
 
-      addToFavorite: (meal) =>
-        set((state) => {
-          const exist = state.favoriteList.find((item) => item.id === meal.id)
-
-          if (exist) {
-            return {
-              favoriteList: state.favoriteList.filter(
-                (item) => item.id !== meal.id,
-              ),
-            }
-          }
-
-          return {
-            favoriteList: [...state.favoriteList, meal],
-          }
-        }),
+      clearFavorites: () => set({ favoriteList: [] }),
     }),
-    {
-      name: "favorite-storage",
-    },
+    { name: "favorite-storage" },
   ),
 )

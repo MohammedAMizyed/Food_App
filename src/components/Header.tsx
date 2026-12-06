@@ -1,10 +1,13 @@
-import logo from "../assets/logo-small-inverse 1.svg"
+import { useEffect, useState, type ReactNode } from "react"
+import { Link, NavLink } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { IoCartOutline } from "react-icons/io5"
 import { FaHeart } from "react-icons/fa6"
+import { FiGlobe } from "react-icons/fi"
 import { VscListSelection } from "react-icons/vsc"
-import { useLocation } from "react-router"
-import { cn } from "../lib/utils"
-import { Link } from "react-router-dom"
+import logo from "@/assets/logo-small-inverse 1.svg"
+import { cn } from "@/lib/utils"
+import { useDirection } from "@/hooks/useDirection"
 import { useCart } from "@/store/useCart"
 import { useFavorite } from "@/store/useFavorite"
 import {
@@ -13,148 +16,187 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-export default function Header() {
-  const links = [
-    { id: 1, name: "HOME", path: "/home" },
-    { id: 2, name: "ABOUT", path: "/about" },
-    { id: 3, name: "SHOPE", path: "/shope" },
-    { id: 4, name: "CONTACT", path: "/contact" },
-  ]
-  const location = useLocation()
-  const { cart } = useCart()
-  const { favoriteList } = useFavorite()
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+
+const links = [
+  { key: "home", path: "/", end: true },
+  { key: "about", path: "/about" },
+  { key: "shop", path: "/shop" },
+  { key: "contact", path: "/contact" },
+] as const
+
+function IconLink({
+  to,
+  label,
+  count,
+  children,
+}: {
+  to: string
+  label: string
+  count: number
+  children: ReactNode
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Link
+          to={to}
+          aria-label={label}
+          className="relative flex size-10 items-center justify-center rounded-full border-2 border-white text-xl text-white transition-colors duration-200 hover:border-red-500 hover:bg-red-500"
+        >
+          {children}
+          <span
+            key={count}
+            className="absolute -end-2 -top-2 flex size-[22px] animate-in zoom-in items-center justify-center rounded-full bg-[#D62828] text-xs font-bold"
+          >
+            {count}
+          </span>
+        </Link>
+      </TooltipTrigger>
+      <TooltipContent className="bg-white text-black">{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+function LanguageToggle({ className }: { className?: string }) {
+  const { t, i18n } = useTranslation()
+  const next = i18n.resolvedLanguage === "ar" ? "en" : "ar"
 
   return (
-    <div className="container relative -mb-[83px] mx-auto mt-3 z-50 flex justify-between items-center">
-      <Link to={"/home"}>
-        <TooltipProvider>
-          {" "}
-          <Tooltip>
-            <TooltipTrigger>
-              {" "}
-              <img
-                className="sm:w-full w-[50px] cursor-pointer "
-                src={logo}
-                alt=""
-              />
-            </TooltipTrigger>
-            <TooltipContent className="text-black bg-white">
-              <p>Go To Home Page</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </Link>
-      <Sheet>
-        <SheetTrigger asChild>
-          <div className="sm:hidden block text-white cursor-pointer">
-            <VscListSelection className="text-3xl" />
-          </div>
-        </SheetTrigger>
-
-        <SheetContent
-          side="right"
-          className="bg-black text-white text-center w-[200px]"
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          onClick={() => i18n.changeLanguage(next)}
+          aria-label={t("header.switchLanguage")}
+          lang={next}
+          className={cn(
+            "group flex h-10 cursor-pointer items-center gap-2 rounded-full border-2 border-white px-3 font-semibold text-white transition-all duration-200 hover:border-red-500 hover:bg-red-500 active:scale-95",
+            className,
+          )}
         >
-          <div className="flex flex-col gap-6 mt-10">
-            {links.map((link) => (
-              <Link
-                key={link.id}
-                to={link.path}
-                className="text-xl font-medium"
-              >
-                {link.name}
-              </Link>
-            ))}
+          <FiGlobe className="transition-transform duration-500 group-hover:rotate-180" />
+          {t("header.languageButton")}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent className="bg-white text-black">{t("header.switchLanguage")}</TooltipContent>
+    </Tooltip>
+  )
+}
 
-            {/* FAVORITE */}
-            <Link to="/favorite">
-              <div className="flex justify-center items-center gap-3">
-                <FaHeart className="text-2xl" />
-                <span>Favorite ({favoriteList.length})</span>
-              </div>
-            </Link>
+export default function Header() {
+  const { t } = useTranslation()
+  const dir = useDirection()
+  const cartCount = useCart((state) => state.cart.length)
+  const favoriteCount = useFavorite((state) => state.favoriteList.length)
+  const [scrolled, setScrolled] = useState(false)
 
-            {/* CART */}
-            <Link to="/cart">
-              <div className="flex justify-center items-center gap-3">
-                <IoCartOutline className="text-2xl" />
-                <span>Cart ({cart.length})</span>
-              </div>
-            </Link>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        scrolled ? "bg-black/80 py-2 shadow-lg backdrop-blur-md" : "py-4",
+      )}
+    >
+      <TooltipProvider>
+        <div className="container mx-auto flex items-center justify-between">
+          <Link to="/" aria-label={t("header.goHome")}>
+            <img
+              className={cn(
+                "w-[50px] transition-all duration-300 sm:w-auto",
+                scrolled && "sm:h-12",
+              )}
+              src={logo}
+              alt="Logo"
+            />
+          </Link>
+
+          <nav className="hidden sm:block">
+            <ul className="flex items-center gap-7">
+              {links.map((link) => (
+                <li key={link.path}>
+                  <NavLink
+                    to={link.path}
+                    end={"end" in link}
+                    className={({ isActive }) =>
+                      cn(
+                        "relative text-[20px] font-medium transition-colors duration-200 hover:text-white",
+                        "after:absolute after:-bottom-1.5 after:start-0 after:h-0.5 after:bg-red-500 after:transition-all after:duration-300",
+                        isActive
+                          ? "text-white after:w-full"
+                          : "text-white/50 after:w-0 hover:after:w-full",
+                      )
+                    }
+                  >
+                    {t(`header.nav.${link.key}`)}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="hidden items-center gap-4 sm:flex">
+            <LanguageToggle />
+            <IconLink to="/favorite" label={t("header.goFavorite")} count={favoriteCount}>
+              <FaHeart />
+            </IconLink>
+            <IconLink to="/cart" label={t("header.goCart")} count={cartCount}>
+              <IoCartOutline />
+            </IconLink>
           </div>
-        </SheetContent>
-      </Sheet>
-      <ul className="hidden sm:flex justify-center items-center gap-7">
-        {links.map((link) => {
-          return (
-            <Link to={link.name.toLowerCase()}>
-              <TooltipProvider>
-                {" "}
-                <Tooltip>
-                  <TooltipTrigger>
-                    {" "}
-                    <li
-                      key={link.id}
-                      className={cn(
-                        "font-medium text-[20px] cursor-pointer hover:text-[#ffffffb7] hover:underline hover:underline-offset-8",
-                        location.pathname == link.path
-                          ? "text-white underline underline-offset-8 "
-                          : "text-[#FFFFFF80] ",
-                      )}
-                    >
-                      {link.name}
-                    </li>{" "}
-                  </TooltipTrigger>
-                  <TooltipContent className="text-black bg-white">
-                    <p>Go To {link.name} Page</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </Link>
-          )
-        })}
-      </ul>
-      <div className="hidden sm:flex justify-end-safe  items-center gap-3">
-        <Link to={"/favorite"}>
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger>
-                {" "}
-                <div className="relative">
-                  <FaHeart className=" text-white  border-2 rounded-[50%] p-1 text-4xl cursor-pointer" />
-                  <span className="absolute bg-[#D62828] rounded-[50%]  -top-2 -right-2 text-white text-center h-[25px] w-[25px]">
-                    {favoriteList.length}
-                  </span>
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="text-black bg-white">
-                <p>Go To Cart Page</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </Link>
 
-        <Link to={"/cart"}>
-          <TooltipProvider>
-            {" "}
-            <Tooltip>
-              <TooltipTrigger>
-                {" "}
-                <div className="relative">
-                  <IoCartOutline className="text-white border-2 rounded-[50%] p-1 text-4xl cursor-pointer" />
-                  <span className="absolute bg-[#D62828] rounded-[50%]  -top-2 -right-2 text-white text-center h-[25px] w-[25px]">
-                    {cart.length}
-                  </span>
+          {/* Mobile */}
+          <div className="flex items-center gap-3 sm:hidden">
+            <LanguageToggle className="h-9 px-2.5 text-sm" />
+            <Sheet>
+              <SheetTrigger asChild>
+                <button type="button" aria-label={t("header.openMenu")} className="text-white">
+                  <VscListSelection className="text-3xl" />
+                </button>
+              </SheetTrigger>
+              <SheetContent
+                side={dir === "rtl" ? "left" : "right"}
+                className="w-[220px] bg-black text-center text-white"
+              >
+                <div className="mt-10 flex flex-col gap-6">
+                  {links.map((link) => (
+                    <SheetClose asChild key={link.path}>
+                      <NavLink
+                        to={link.path}
+                        end={"end" in link}
+                        className={({ isActive }) =>
+                          cn("text-xl font-medium", isActive ? "text-red-500" : "text-white")
+                        }
+                      >
+                        {t(`header.nav.${link.key}`)}
+                      </NavLink>
+                    </SheetClose>
+                  ))}
+                  <SheetClose asChild>
+                    <Link to="/favorite" className="flex items-center justify-center gap-3">
+                      <FaHeart className="text-2xl" />
+                      {t("header.favorite")} ({favoriteCount})
+                    </Link>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link to="/cart" className="flex items-center justify-center gap-3">
+                      <IoCartOutline className="text-2xl" />
+                      {t("header.cart")} ({cartCount})
+                    </Link>
+                  </SheetClose>
                 </div>
-              </TooltipTrigger>
-              <TooltipContent className="text-black bg-white">
-                <p>Go To Favorite Page</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </Link>
-      </div>
-    </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </TooltipProvider>
+    </header>
   )
 }
