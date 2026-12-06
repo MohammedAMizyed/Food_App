@@ -13,7 +13,10 @@
     "cart": "Cart",
     "openMenu": "Open menu",
     "switchLanguage": "التبديل إلى العربية",
-    "languageButton": "عربي"
+    "languageButton": "عربي",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "Language"
   },
   "common": {
     "home": "HOME",
@@ -37,19 +40,41 @@
   },
   "footer": {
     "madeBy": "Made By",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved",
+    "about": "Delicious meals from around the world, crafted with fresh ingredients and delivered with love.",
+    "quickLinks": "Quick Links",
+    "account": "Your Account",
+    "contact": "Contact",
+    "backToTop": "Back to top"
   },
   "landing": {
     "title": "Crafting your Exceptional Dining Reservations",
     "text": "Reservation is a step into a world of gastronomic wonder. Reserve your table today and let us paint your culinary dreams into reality.",
-    "cta": "Explore Products"
+    "cta": "Explore Products",
+    "badge": "Fresh • Hot • Delicious",
+    "secondary": "Our Story",
+    "rating": "Rating",
+    "recipes": "Recipes",
+    "cuisines": "Cuisines"
   },
   "home": {
     "features": {
-      "fresh": { "title": "Fresh Ingredients", "text": "Picked daily from trusted farms" },
-      "delivery": { "title": "Fast Delivery", "text": "Hot meals at your door in minutes" },
-      "chefs": { "title": "Expert Chefs", "text": "Recipes crafted by real pros" },
-      "easy": { "title": "Easy Ordering", "text": "A few taps and you're done" }
+      "fresh": {
+        "title": "Fresh Ingredients",
+        "text": "Picked daily from trusted farms"
+      },
+      "delivery": {
+        "title": "Fast Delivery",
+        "text": "Hot meals at your door in minutes"
+      },
+      "chefs": {
+        "title": "Expert Chefs",
+        "text": "Recipes crafted by real pros"
+      },
+      "easy": {
+        "title": "Easy Ordering",
+        "text": "A few taps and you're done"
+      }
     },
     "categories": {
       "subtitle": "What are you craving?",
@@ -64,9 +89,18 @@
     "steps": {
       "subtitle": "Simple as 1, 2, 3",
       "title": "HOW IT WORKS",
-      "choose": { "title": "Choose Your Meal", "text": "Browse hundreds of dishes from more than twenty-five cuisines." },
-      "order": { "title": "Place Your Order", "text": "Add your favorites to the cart and check out in seconds." },
-      "enjoy": { "title": "Enjoy Your Food", "text": "We deliver it hot and fresh, right to your table." }
+      "choose": {
+        "title": "Choose Your Meal",
+        "text": "Browse hundreds of dishes from more than twenty-five cuisines."
+      },
+      "order": {
+        "title": "Place Your Order",
+        "text": "Add your favorites to the cart and check out in seconds."
+      },
+      "enjoy": {
+        "title": "Enjoy Your Food",
+        "text": "We deliver it hot and fresh, right to your table."
+      }
     },
     "chefPick": {
       "badge": "Chef's Pick",
@@ -78,9 +112,21 @@
       "subtitle": "What our customers say",
       "title": "HAPPY CUSTOMERS",
       "items": [
-        { "name": "Sarah M.", "role": "Food blogger", "text": "Every dish I've ordered has been amazing. The recipes are authentic and the delivery is always on time." },
-        { "name": "Omar K.", "role": "Regular customer", "text": "My go-to place for weekend dinners. I love discovering new cuisines from around the world." },
-        { "name": "Lina A.", "role": "Home cook", "text": "The detailed ingredients and instructions helped me recreate my favorite meals at home." }
+        {
+          "name": "Sarah M.",
+          "role": "Food blogger",
+          "text": "Every dish I've ordered has been amazing. The recipes are authentic and the delivery is always on time."
+        },
+        {
+          "name": "Omar K.",
+          "role": "Regular customer",
+          "text": "My go-to place for weekend dinners. I love discovering new cuisines from around the world."
+        },
+        {
+          "name": "Lina A.",
+          "role": "Home cook",
+          "text": "The detailed ingredients and instructions helped me recreate my favorite meals at home."
+        }
       ]
     }
   },
@@ -147,10 +193,22 @@
     "whyTitle": "WHY CHOOSE US",
     "whySubtitle": "What makes us different",
     "values": {
-      "chefs": { "title": "Expert Chefs", "text": "Every recipe is crafted and tested by chefs who live and breathe great food." },
-      "love": { "title": "Made With Love", "text": "Fresh, honest ingredients and a lot of care go into every single plate." },
-      "delivery": { "title": "Fast Delivery", "text": "Your favorite meals arrive hot and on time, right to your doorstep." },
-      "quality": { "title": "Top Quality", "text": "We only work with trusted suppliers to keep quality consistently high." }
+      "chefs": {
+        "title": "Expert Chefs",
+        "text": "Every recipe is crafted and tested by chefs who live and breathe great food."
+      },
+      "love": {
+        "title": "Made With Love",
+        "text": "Fresh, honest ingredients and a lot of care go into every single plate."
+      },
+      "delivery": {
+        "title": "Fast Delivery",
+        "text": "Your favorite meals arrive hot and on time, right to your doorstep."
+      },
+      "quality": {
+        "title": "Top Quality",
+        "text": "We only work with trusted suppliers to keep quality consistently high."
+      }
     },
     "ctaTitle": "Hungry? Your next favorite meal is waiting.",
     "orderNow": "Order Now",
